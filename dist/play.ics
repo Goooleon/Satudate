@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Satudate//Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:satudate-20261205-play@invitation
+DTSTAMP:20261203T000000Z
+DTSTART:20261205T233000Z
+DTEND:20261206T013000Z
+SUMMARY:Satudate · The Monkey’s Paw | 《猴爪》
+LOCATION:The Post at 750\, Vancouver\, BC
+DESCRIPTION:STAGE 4TH SOCIETY presents The Monkey’s Paw | 《猴爪》.
+  Starts at 3:30 PM Vancouver time. End time is an estimate\; you can edi
+ t it.
+END:VEVENT
+END:VCALENDAR
