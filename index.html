@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8ddcc">
+  <meta name="description" content="A December 5 invitation for Yee Dong: waffles at noon, then The Monkey’s Paw at 3:30.">
+  <title>For Yee · December 5</title>
+  <style>
+    :root { --paper:#e8ddcc; --blue:#202bd2; --ink:#202bd2; --rule:rgba(32,43,210,.75); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,'Times New Roman',serif; }
+    a { color:inherit; }
+    .page { min-height:100svh; max-width:1600px; margin:auto; position:relative; overflow:hidden; padding:24px clamp(22px,5.5vw,90px) 28px; }
+    .topline,.bottomline,.eyebrow,.stamp,.code,.event-label,.place,.micro,.link { font-family:'Courier New',monospace; text-transform:uppercase; font-weight:700; letter-spacing:.065em; }
+    .topline { display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--blue); padding-top:10px; font-size:11px; line-height:1.4; }
+    .topline span:last-child { text-align:right; }
+    .poster { max-width:1110px; margin:clamp(26px,4.5vh,58px) auto 0; position:relative; }
+    .eyebrow { font-size:clamp(12px,1vw,15px); display:flex; align-items:center; gap:14px; margin:0 0 12px; }
+    .eyebrow:after { content:''; height:1px; width:90px; background:var(--blue); }
+    h1 { margin:0; font-size:clamp(84px,13.6vw,215px); font-weight:400; letter-spacing:-.092em; line-height:.72; text-transform:uppercase; }
+    h1 span { display:block; }
+    h1 .second { padding-left:clamp(16px,12vw,170px); white-space:nowrap; }
+    .title-foot { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; border-bottom:1px solid var(--blue); padding:30px 0 15px; }
+    .title-foot p { margin:0; font-size:clamp(19px,2vw,27px); font-style:italic; line-height:1.12; }
+    .date-lockup { display:flex; gap:14px; align-items:flex-end; white-space:nowrap; }
+    .date-lockup strong { font-size:clamp(66px,9vw,120px); line-height:.72; font-weight:400; letter-spacing:-.08em; }
+    .date-lockup span { font:700 12px/1.25 'Courier New',monospace; letter-spacing:.08em; }
+    .middle { display:grid; grid-template-columns:minmax(0,1fr) minmax(340px,.82fr); gap:clamp(26px,5vw,78px); padding:clamp(35px,5vw,70px) 0 32px; align-items:center; }
+    .art { aspect-ratio:1 / .82; position:relative; display:flex; align-items:center; justify-content:center; }
+    .art:before { content:''; position:absolute; inset:2% 8%; border:1px dotted var(--blue); border-radius:50%; transform:rotate(-14deg); }
+    .art:after { content:''; position:absolute; width:70%; height:76%; border:1px solid var(--blue); border-radius:50%; transform:rotate(16deg); }
+    .waffle { width:69%; aspect-ratio:1; border:2px solid var(--blue); border-radius:50%; transform:rotate(-18deg); overflow:hidden; background:repeating-linear-gradient(0deg,transparent 0 32px,var(--blue) 33px 35px,transparent 36px 69px),repeating-linear-gradient(90deg,transparent 0 32px,var(--blue) 33px 35px,transparent 36px 69px); box-shadow:0 0 0 13px var(--paper),0 0 0 14px var(--blue); }
+    .art .orbit { position:absolute; z-index:2; font-size:clamp(34px,5vw,68px); line-height:1; }
+    .orbit.one { top:0; right:7%; transform:rotate(16deg); }
+    .orbit.two { bottom:0; left:3%; transform:rotate(-12deg); }
+    .art-note { position:absolute; z-index:3; bottom:3%; right:3%; font:700 11px/1.4 'Courier New',monospace; letter-spacing:.06em; text-transform:uppercase; text-align:right; }
+    .schedule { border-top:1px solid var(--blue); }
+    .event { padding:18px 0 23px; border-bottom:1px solid var(--blue); }
+    .event-label { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:12px; }
+    .event-label time { font-size:clamp(19px,2.1vw,29px); letter-spacing:-.05em; white-space:nowrap; }
+    .event h2 { font-weight:400; font-size:clamp(48px,5.4vw,78px); line-height:.92; letter-spacing:-.065em; margin:20px 0 9px; }
+    .event.play h2 { font-size:clamp(42px,4.8vw,68px); }
+    .subtitle { margin:0 0 18px; font-size:clamp(16px,1.5vw,20px); font-style:italic; line-height:1.25; }
+    .place { font-size:clamp(13px,1vw,15px); line-height:1.45; display:flex; gap:8px; align-items:baseline; }
+    .place a { text-decoration-thickness:1px; text-underline-offset:4px; }
+    .place a:hover,.place a:focus-visible { background:var(--blue); color:var(--paper); outline:0; }
+    .closing { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; padding:15px 0 0; }
+    .closing p { margin:0; font-size:clamp(24px,3vw,42px); font-style:italic; line-height:1.1; }
+    .stamp { border:1px solid var(--blue); padding:11px 13px; transform:rotate(-5deg); font-size:11px; line-height:1.35; text-align:center; white-space:nowrap; }
+    .bottomline { margin-top:clamp(25px,5vh,70px); border-top:1px solid var(--blue); padding-top:10px; display:flex; justify-content:space-between; gap:20px; font-size:11px; line-height:1.3; }
+    .side { position:absolute; top:47%; font:700 10px 'Courier New',monospace; writing-mode:vertical-rl; text-transform:uppercase; letter-spacing:.13em; }
+    .side.left { left:17px; transform:rotate(180deg); } .side.right { right:17px; }
+    @media (max-width:850px) {
+      .page { padding:18px 24px 22px; }
+      .side { display:none; }
+      .poster { margin-top:38px; }
+      h1 { font-size:clamp(70px,14.5vw,130px); }
+      h1 .second { padding-left:7vw; }
+      .middle { grid-template-columns:1fr; gap:18px; padding-top:35px; }
+      .art { max-width:500px; width:100%; margin:auto; }
+      .schedule { max-width:650px; width:100%; margin:auto; }
+      .event h2 { font-size:clamp(55px,10vw,80px); }
+    }
+    @media (max-width:520px) {
+      .topline,.bottomline { font-size:9px; }
+      .page { padding:17px 18px 25px; }
+      .poster { margin-top:35px; }
+      h1 { font-size:clamp(64px,17.3vw,95px); letter-spacing:-.09em; }
+      h1 .second { padding-left:0; }
+      .title-foot { align-items:flex-start; flex-direction:column; padding-top:24px; gap:26px; }
+      .date-lockup { align-self:flex-end; }
+      .date-lockup strong { font-size:92px; }
+      .middle { padding-top:30px; }
+      .art { aspect-ratio:1; }
+      .art-note { bottom:1%; }
+      .event { padding:17px 0 22px; }
+      .event h2 { margin-top:19px; }
+      .closing { align-items:flex-start; flex-direction:column; }
+      .stamp { align-self:flex-end; }
+      .bottomline { margin-top:50px; }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .waffle { animation:arrive 1s cubic-bezier(.2,.8,.2,1) both; }
+      .orbit.one { animation:float 5s ease-in-out infinite; }
+      @keyframes arrive { from { opacity:0; scale:.87; rotate:-12deg; } to { opacity:1; scale:1; rotate:0deg; } }
+      @keyframes float { 50% { translate:0 -9px; } }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="side left" aria-hidden="true">A little Saturday in two acts · December 05</div>
+    <div class="side right" aria-hidden="true">An invitation especially for Yee Dong</div>
+    <header class="topline"><span>INVITATION / NO. 05<br>FOR YEE DONG</span><span>VANCOUVER, BC<br>SATURDAY · DEC 05, 2026</span></header>
+    <main class="poster">
+      <p class="eyebrow">Dear Yee,</p>
+      <h1><span>ONE</span><span class="second">FINE DAY.</span></h1>
+      <div class="title-foot"><p>A little brunch, a little theatre,<br>and the hours in between.</p><div class="date-lockup"><strong>05</strong><span>DECEMBER<br>SATURDAY<br>2026</span></div></div>
+      <div class="middle">
+        <div class="art" role="img" aria-label="Blue line drawing of a round waffle with playful star ornaments">
+          <div class="waffle"></div><span class="orbit one" aria-hidden="true">✦</span><span class="orbit two" aria-hidden="true">✦</span>
+          <span class="art-note">SOMETHING SWEET<br>BEFORE THE CURTAIN RISES</span>
+        </div>
+        <section class="schedule" aria-label="The plan">
+          <article class="event"><div class="event-label"><span>ACT 01 / BRUNCH</span><time datetime="2026-12-05T12:00:00-08:00">12:00 PM</time></div><h2>Waffles<br>first.</h2><p class="subtitle">A slow start to a good afternoon.</p><div class="place"><span>AT</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Nero+Belgian+Waffle+Bar+Vancouver" target="_blank" rel="noopener noreferrer">Nero Belgian Waffle Bar</a></div></article>
+          <article class="event play"><div class="event-label"><span>ACT 02 / STAGE PLAY</span><time datetime="2026-12-05T15:30:00-08:00">3:30 PM</time></div><h2>The Monkey’s<br>Paw.</h2><p class="subtitle">STAGE 4TH SOCIETY presents<br><span lang="zh-Hans">《猴爪》</span></p><div class="place"><span>AT</span><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Post+at+750+Vancouver" target="_blank" rel="noopener noreferrer">The Post at 750</a></div></article>
+        </section>
+      </div>
+      <div class="closing"><p>See you there, Yee.</p><div class="stamp">TWO STOPS<br>ONE SATURDAY ✦</div></div>
+    </main>
+    <footer class="bottomline"><span>AN INVITATION FOR YEE DONG</span><span>DEC 05 / VANCOUVER</span></footer>
+  </div>
+</body>
+</html>
