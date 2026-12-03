@@ -47,14 +47,11 @@
     .place { font-size:clamp(13px,1vw,15px); line-height:1.45; display:flex; gap:8px; align-items:baseline; }
     .place a { text-decoration-thickness:1px; text-underline-offset:4px; }
     .place a:hover,.place a:focus-visible { background:var(--blue); color:var(--paper); outline:0; }
-    .calendar { margin-top:20px; font:700 12px/1.45 'Courier New',monospace; text-transform:uppercase; letter-spacing:.055em; }
-    .calendar summary { cursor:pointer; display:inline-block; border:1px solid var(--blue); padding:9px 12px; list-style:none; }
-    .calendar summary::-webkit-details-marker { display:none; }
-    .calendar summary:hover,.calendar summary:focus-visible,.calendar-actions a:hover,.calendar-actions button:hover,.calendar-actions a:focus-visible,.calendar-actions button:focus-visible { background:var(--blue); color:var(--paper); outline:0; }
-    .calendar-actions { display:flex; flex-wrap:wrap; gap:12px 18px; padding:12px 0 0; }
-    .calendar-actions a,.calendar-actions button { border:0; background:none; color:inherit; padding:0; font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .calendar { margin-top:20px; }
+    .calendar-link { display:inline-block; border:1px solid var(--blue); background:var(--blue); color:var(--paper); padding:10px 13px; font:700 12px/1.45 'Courier New',monospace; text-transform:uppercase; letter-spacing:.055em; text-decoration:none; }
+    .calendar-link:hover,.calendar-link:focus-visible { background:var(--paper); color:var(--blue); outline:2px solid var(--blue); outline-offset:2px; }
     .calendar-note { margin:10px 0 0; font:normal 12px/1.4 'Courier New',monospace; letter-spacing:0; text-transform:none; }
-    .all-calendar { margin-top:20px; border:1px solid var(--blue); background:transparent; color:var(--blue); padding:10px 12px; font:700 12px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; }
+    .all-calendar { display:inline-block; margin-top:20px; border:1px solid var(--blue); background:transparent; color:var(--blue); padding:10px 12px; font:700 12px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.06em; text-decoration:none; }
     .all-calendar:hover,.all-calendar:focus-visible { background:var(--blue); color:var(--paper); outline:0; }
     .closing { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; padding:15px 0 0; }
     .closing p { margin:0; font-size:clamp(24px,3vw,42px); font-style:italic; line-height:1.1; }
@@ -115,39 +112,13 @@
           <span class="art-note">SOMETHING SWEET<br>BEFORE THE CURTAIN RISES</span>
         </div>
         <section class="schedule" aria-label="The plan">
-          <article class="event"><div class="event-label"><span>ACT 01 / BRUNCH</span><time datetime="2026-12-05T12:00:00-08:00">12:00 PM</time></div><h2>Waffles<br>first.</h2><p class="subtitle">A slow start to a good afternoon.</p><div class="place"><span>AT</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Nero+Belgian+Waffle+Bar+Vancouver" target="_blank" rel="noopener noreferrer">Nero Belgian Waffle Bar</a></div><details class="calendar"><summary>Add to calendar</summary><div class="calendar-actions"><a data-google="brunch" target="_blank" rel="noopener noreferrer">Google Calendar</a><button type="button" data-ics="brunch">Apple / Outlook (.ics)</button></div><p class="calendar-note">End time estimated at 1:30 PM; you can edit it.</p></details></article>
-          <article class="event play"><div class="event-label"><span>ACT 02 / STAGE PLAY</span><time datetime="2026-12-05T15:30:00-08:00">3:30 PM</time></div><h2>The Monkey’s<br>Paw.</h2><p class="subtitle">STAGE 4TH SOCIETY presents<br><span lang="zh-Hans">《猴爪》</span></p><div class="place"><span>AT</span><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Post+at+750+Vancouver" target="_blank" rel="noopener noreferrer">The Post at 750</a></div><details class="calendar"><summary>Add to calendar</summary><div class="calendar-actions"><a data-google="play" target="_blank" rel="noopener noreferrer">Google Calendar</a><button type="button" data-ics="play">Apple / Outlook (.ics)</button></div><p class="calendar-note">End time estimated at 5:30 PM; you can edit it.</p></details></article>
+          <article class="event"><div class="event-label"><span>ACT 01 / BRUNCH</span><time datetime="2026-12-05T12:00:00-08:00">12:00 PM</time></div><h2>Waffles<br>first.</h2><p class="subtitle">A slow start to a good afternoon.</p><div class="place"><span>AT</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Nero+Belgian+Waffle+Bar+Vancouver" target="_blank" rel="noopener noreferrer">Nero Belgian Waffle Bar</a></div><div class="calendar"><a class="calendar-link" href="./brunch.ics" type="text/calendar">Add to calendar</a><p class="calendar-note">End time estimated at 1:30 PM; you can edit it.</p></div></article>
+          <article class="event play"><div class="event-label"><span>ACT 02 / STAGE PLAY</span><time datetime="2026-12-05T15:30:00-08:00">3:30 PM</time></div><h2>The Monkey’s<br>Paw.</h2><p class="subtitle">STAGE 4TH SOCIETY presents<br><span lang="zh-Hans">《猴爪》</span></p><div class="place"><span>AT</span><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Post+at+750+Vancouver" target="_blank" rel="noopener noreferrer">The Post at 750</a></div><div class="calendar"><a class="calendar-link" href="./play.ics" type="text/calendar">Add to calendar</a><p class="calendar-note">End time estimated at 5:30 PM; you can edit it.</p></div></article>
         </section>
       </div>
-      <div class="closing"><div><p>See you there, Yee.</p><button class="all-calendar" type="button" data-ics="both">Add both events (.ics)</button></div><div class="stamp">TWO STOPS<br>ONE SATURDAY ✦</div></div>
+      <div class="closing"><div><p>See you there, Yee.</p><a class="all-calendar" href="./satudate.ics" type="text/calendar">Add both events</a></div><div class="stamp">TWO STOPS<br>ONE SATURDAY ✦</div></div>
     </main>
     <footer class="bottomline"><span>AN INVITATION FOR YEE DONG</span><span>DEC 05 / VANCOUVER</span></footer>
   </div>
-  <script>
-    const events = {
-      brunch: { title:'Satudate · Brunch', location:'Nero Belgian Waffle Bar, Vancouver, BC', start:'20261205T200000Z', end:'20261205T213000Z', note:'Brunch at 12:00 PM. End time is an estimate; feel free to edit.' },
-      play: { title:'Satudate · The Monkey’s Paw | 《猴爪》', location:'The Post at 750, Vancouver, BC', start:'20261205T233000Z', end:'20261206T013000Z', note:'STAGE 4TH SOCIETY presents The Monkey’s Paw | 《猴爪》. Starts at 3:30 PM. End time is an estimate; feel free to edit.' }
-    };
-    for (const link of document.querySelectorAll('[data-google]')) {
-      const e = events[link.dataset.google];
-      const params = new URLSearchParams({ action:'TEMPLATE', text:e.title, dates:e.start+'/'+e.end, details:e.note, location:e.location, ctz:'America/Vancouver' });
-      link.href = 'https://calendar.google.com/calendar/render?' + params;
-    }
-    const escapeIcs = value => value.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
-    function downloadCalendar(keys) {
-      const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-      const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Satudate//Invitation//EN','CALSCALE:GREGORIAN'];
-      for (const key of keys) {
-        const e = events[key];
-        lines.push('BEGIN:VEVENT','UID:satudate-20261205-'+key+'@invitation','DTSTAMP:'+stamp,'DTSTART:'+e.start,'DTEND:'+e.end,'SUMMARY:'+escapeIcs(e.title),'LOCATION:'+escapeIcs(e.location),'DESCRIPTION:'+escapeIcs(e.note),'END:VEVENT');
-      }
-      lines.push('END:VCALENDAR');
-      const blob = new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href=url; a.download='satudate-'+(keys.length===2?'both':keys[0])+'.ics'; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),60000);
-    }
-    document.querySelectorAll('[data-ics]').forEach(button => button.addEventListener('click',()=>downloadCalendar(button.dataset.ics==='both'?['brunch','play']:[button.dataset.ics])));
-  </script>
 </body>
 </html>
