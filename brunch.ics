@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Satudate//Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:satudate-20261205-brunch@invitation
+DTSTAMP:20261203T000000Z
+DTSTART:20261205T200000Z
+DTEND:20261205T213000Z
+SUMMARY:Satudate · Brunch
+LOCATION:Nero Belgian Waffle Bar\, Vancouver\, BC
+DESCRIPTION:Brunch at 12:00 PM Vancouver time. End time is an estimate\; 
+ you can edit it.
+END:VEVENT
+END:VCALENDAR
