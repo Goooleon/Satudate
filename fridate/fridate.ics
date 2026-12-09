@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FriDate//Invitation//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fridate-20261211-yee@goooleon.github.io
+DTSTAMP:20261209T000000Z
+DTSTART:20261211T214500Z
+DTEND:20261212T024500Z
+SUMMARY:FriDate · Yee 的周五约会
+LOCATION:Fort Langley\, BC
+DESCRIPTION:下午 2:45 左右碰面，一起去 Fort Langley。\n3:30–5:
+ 00 J Pottery Studio 陶艺（9234 Glover Road）\n5:00 后逛圣诞市集
+ （9167 Glover Road）\n5:45 Sabà Bistro 晚餐\n晚饭后，想到哪儿
+ 走到哪儿。\n结束时间暂定，可自行调整。
+URL:https://goooleon.github.io/Satudate/fridate/
+END:VEVENT
+END:VCALENDAR
