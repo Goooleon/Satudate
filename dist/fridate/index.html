@@ -28,13 +28,24 @@
     .date span { font:700 12px/1.25 'Courier New',monospace; letter-spacing:.06em; }
     .middle { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(30px,6vw,95px); padding:clamp(35px,5vw,68px) 0 20px; }
     .art { min-height:490px; position:relative; display:flex; align-items:center; justify-content:center; }
-    .art .halo { position:absolute; width:min(100%,490px); aspect-ratio:1; border:1px dotted var(--red); border-radius:50%; transform:rotate(-12deg) scaleX(.87); }
-    .vase { width:47%; height:310px; position:relative; background:repeating-radial-gradient(ellipse at center,transparent 0 13px,rgba(170,55,51,.25) 14px 15px,transparent 16px 29px),var(--paper); border:2px solid var(--red); border-radius:26% 26% 43% 43% / 17% 17% 36% 36%; transform:rotate(-8deg); box-shadow:12px 15px 0 -9px var(--paper),13px 16px 0 -9px var(--red); }
-    .vase:before { content:''; position:absolute; width:60%; height:30px; border:2px solid var(--red); background:var(--paper); border-radius:50%; top:-16px; left:20%; }
-    .vase:after { content:''; position:absolute; inset:18px 16px 20px; border:1px solid var(--red); border-radius:inherit; opacity:.7; }
-    .star { position:absolute; font-size:56px; line-height:1; color:var(--green); }
-    .star.a { top:7%; right:10%; } .star.b { bottom:8%; left:8%; font-size:38px; }
+    .pottery-illustration { display:block; width:min(100%,490px); height:auto; overflow:visible; }
+    .pottery-illustration .orbit-ring { transform-origin:250px 250px; }
+    .pottery-illustration .vessel { transform-origin:250px 405px; }
+    .pottery-illustration .draw-line { stroke-dasharray:1000; stroke-dashoffset:0; }
+    .pottery-illustration .spark { transform-box:fill-box; transform-origin:center; }
     .art-note { position:absolute; bottom:4%; right:0; font:700 11px/1.4 'Courier New',monospace; text-align:right; text-transform:uppercase; letter-spacing:.07em; }
+    @media (prefers-reduced-motion:no-preference) {
+      .pottery-illustration .orbit-ring { animation:orbit 45s linear infinite; }
+      .pottery-illustration .vessel { animation:vessel-in 1.3s cubic-bezier(.16,1,.3,1) both; }
+      .pottery-illustration .draw-line { animation:draw 2.2s ease-out both; }
+      .pottery-illustration .groove { animation-delay:.5s; }
+      .pottery-illustration .spark.one { animation:glint 4s ease-in-out 1.6s infinite; }
+      .pottery-illustration .spark.two { animation:glint 4s ease-in-out 3.1s infinite; }
+      @keyframes orbit { to { transform:rotate(360deg); } }
+      @keyframes vessel-in { from { opacity:0; transform:translateY(28px) scale(.94); } to { opacity:1; transform:translateY(0) scale(1); } }
+      @keyframes draw { from { stroke-dashoffset:1000; } to { stroke-dashoffset:0; } }
+      @keyframes glint { 0%,70%,100% { opacity:.75; transform:scale(1); } 78% { opacity:1; transform:scale(1.22); } }
+    }
     .plan { border-top:1px solid var(--red); }
     .stop { display:grid; grid-template-columns:105px 1fr; gap:18px; padding:19px 0 23px; border-bottom:1px solid var(--red); }
     .time { font:700 15px/1.35 'Courier New',monospace; white-space:nowrap; }
@@ -53,7 +64,7 @@
     .side { position:absolute; top:45%; font:700 10px 'Courier New',monospace; writing-mode:vertical-rl; letter-spacing:.13em; text-transform:uppercase; }
     .side.left { left:17px; transform:rotate(180deg); } .side.right { right:17px; }
     @media (max-width:850px) { .side {display:none} .middle {grid-template-columns:1fr;gap:20px} .art {min-height:400px;max-width:520px;width:100%;margin:auto} .plan {max-width:680px;width:100%;margin:auto} h1 {font-size:clamp(80px,16vw,145px)} }
-    @media (max-width:520px) { .page {padding:17px 18px 24px} .top,.bottom {font-size:9px} .poster {margin-top:37px} h1 {font-size:clamp(69px,19vw,100px)} h1 span:last-child {margin-left:0} .deck {flex-direction:column;align-items:flex-start;gap:24px} .date {align-self:flex-end} .date strong {font-size:88px} .art {min-height:320px} .vase {height:230px} .stop {grid-template-columns:1fr;gap:8px} .stop h2 {font-size:42px} .outro {flex-direction:column;align-items:flex-start} .seal {align-self:flex-end} }
+    @media (max-width:520px) { .page {padding:17px 18px 24px} .top,.bottom {font-size:9px} .poster {margin-top:37px} h1 {font-size:clamp(69px,19vw,100px)} h1 span:last-child {margin-left:0} .deck {flex-direction:column;align-items:flex-start;gap:24px} .date {align-self:flex-end} .date strong {font-size:88px} .art {min-height:320px} .stop {grid-template-columns:1fr;gap:8px} .stop h2 {font-size:42px} .outro {flex-direction:column;align-items:flex-start} .seal {align-self:flex-end} }
   </style>
 </head>
 <body>
@@ -66,7 +77,33 @@
       <h1 aria-label="FriDate"><span>FRI</span><span>DATE.</span></h1>
       <div class="deck"><p>一起捏泥巴，逛逛小镇的圣诞集市。<br>晚饭之后，就把时间留给我们。</p><div class="date"><strong>11</strong><span>12 月<br>周五<br>2026</span></div></div>
       <div class="middle">
-        <div class="art" role="img" aria-label="陶罐、圆环和星星的线条插画"><div class="halo"></div><div class="vase"></div><span class="star a" aria-hidden="true">✦</span><span class="star b" aria-hidden="true">✦</span><span class="art-note">有些东西亲手做<br>有些惊喜留给偶然</span></div>
+        <div class="art" role="img" aria-label="一只手拉坯陶罐在陶轮上成形，周围有缓缓转动的圆环和星星">
+          <svg class="pottery-illustration" viewBox="0 0 500 500" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <circle class="orbit-ring" cx="250" cy="250" r="220" fill="none" stroke="#aa3733" stroke-width="1.3" stroke-dasharray="1 8" stroke-linecap="round" opacity=".7"/>
+            <circle cx="250" cy="250" r="190" fill="none" stroke="#aa3733" stroke-width=".8" opacity=".26"/>
+            <path d="M65 250h28M407 250h28M250 26v27" fill="none" stroke="#aa3733" stroke-width="1" opacity=".65"/>
+            <g fill="none" stroke="#aa3733" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M112 425c38 16 238 16 276 0" stroke-width="1.5" opacity=".7"/>
+              <ellipse cx="250" cy="414" rx="143" ry="20" stroke-width="2"/>
+              <path d="M121 420v15c47 20 211 20 258 0v-15" stroke-width="1.5"/>
+              <path d="M167 443c40 14 126 15 166 0" stroke-width="1" opacity=".5"/>
+            </g>
+            <g class="vessel" stroke="#aa3733" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M187 143c4 24 6 41-11 62-25 28-35 67-27 104 11 55 48 88 101 89 53-1 90-34 101-89 8-37-2-76-27-104-17-21-15-38-11-62" fill="#efe2d2" stroke-width="2.7"/>
+              <path class="draw-line" d="M187 143c4 24 6 41-11 62-25 28-35 67-27 104 11 55 48 88 101 89 53-1 90-34 101-89 8-37-2-76-27-104-17-21-15-38-11-62" fill="none" stroke-width="2.7"/>
+              <path d="M194 149c9 10 31 15 56 15s47-5 56-15" fill="none" stroke-width="1.2" opacity=".5"/>
+              <ellipse cx="250" cy="142" rx="64" ry="15" fill="#e8ddcc" stroke-width="2.7"/>
+              <path d="M196 138c28-10 80-10 108 0" fill="none" stroke-width="1" opacity=".55"/>
+              <path class="draw-line groove" d="M175 220c43 23 107 24 150 0M157 278c52 27 134 28 186 0M177 343c40 23 106 24 146 0" fill="none" stroke-width="1.5" opacity=".65"/>
+              <path d="M208 386c20 8 64 8 84 0" fill="none" stroke-width="1.3" opacity=".55"/>
+            </g>
+            <path class="spark one" d="M386 112l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#20483c"/>
+            <path class="spark two" d="M104 337l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#20483c"/>
+            <circle cx="365" cy="180" r="3" fill="#20483c" opacity=".7"/>
+            <circle cx="122" cy="180" r="2" fill="#20483c" opacity=".7"/>
+          </svg>
+          <span class="art-note">有些东西亲手做<br>有些惊喜留给偶然</span>
+        </div>
         <section class="plan" aria-label="周五的安排">
           <article class="stop"><div class="time">下午 2:45<br>左右</div><div><p class="label">先来接你</p><h2>我们一起出发。</h2><p>我去你家接你，然后一起去 Fort Langley。</p></div></article>
           <article class="stop"><div class="time">下午 3:30<br>—5:00</div><div><p class="label">第一站 / 陶艺</p><h2>捏点什么吧。</h2><p class="venue"><a href="https://www.j-potterystudio.com/" target="_blank" rel="noopener noreferrer">J Pottery Studio</a> · 9234 Glover Road</p></div></article>
