@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e8ddcc">
-  <meta name="description" content="FriDate: a Friday in Fort Langley with pottery, a Christmas market wander, and dinner at Sabà.">
-  <title>FriDate · December 11</title>
+  <meta name="description" content="给 Yee 的 FriDate 邀请：12 月 11 日，去 Fort Langley 做陶艺、逛圣诞集市，再一起吃晚餐。">
+  <title>FriDate · 12 月 11 日</title>
   <style>
     :root { --paper:#e8ddcc; --red:#aa3733; --green:#20483c; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--red); font-family:Georgia,'Times New Roman',serif; }
+    body { margin:0; background:var(--paper); color:var(--red); font-family:'Songti SC','Noto Serif CJK SC','Source Han Serif SC','SimSun',serif; }
     a { color:inherit; }
     .page { max-width:1600px; min-height:100svh; margin:auto; padding:24px clamp(22px,5.5vw,90px) 28px; overflow:hidden; position:relative; }
     .mono { font-family:'Courier New',monospace; font-weight:700; text-transform:uppercase; letter-spacing:.065em; }
@@ -18,11 +18,11 @@
     .poster { max-width:1110px; margin:clamp(34px,6vh,72px) auto 0; }
     .intro { font:700 clamp(12px,1vw,15px) 'Courier New',monospace; text-transform:uppercase; letter-spacing:.065em; margin:0 0 14px; }
     .intro:after { content:''; display:inline-block; width:75px; height:1px; background:var(--red); vertical-align:middle; margin-left:15px; }
-    h1 { font-weight:400; font-size:clamp(75px,15vw,215px); line-height:.73; letter-spacing:-.095em; text-transform:uppercase; margin:0; }
+    h1 { font-weight:400; font-size:clamp(72px,13vw,180px); line-height:1.05; letter-spacing:-.08em; margin:0; }
     h1 span { display:block; }
-    h1 span:last-child { margin-left:clamp(25px,14vw,200px); }
+    h1 span:last-child { margin-left:clamp(25px,12vw,170px); }
     .deck { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding:30px 0 18px; border-bottom:1px solid var(--red); }
-    .deck p { margin:0; font-size:clamp(19px,2vw,28px); line-height:1.13; font-style:italic; }
+    .deck p { margin:0; font-size:clamp(19px,2vw,28px); line-height:1.45; }
     .date { display:flex; align-items:flex-end; gap:12px; white-space:nowrap; }
     .date strong { font-size:clamp(72px,9vw,120px); font-weight:400; line-height:.75; letter-spacing:-.09em; }
     .date span { font:700 12px/1.25 'Courier New',monospace; letter-spacing:.06em; }
@@ -38,46 +38,46 @@
     .plan { border-top:1px solid var(--red); }
     .stop { display:grid; grid-template-columns:105px 1fr; gap:18px; padding:19px 0 23px; border-bottom:1px solid var(--red); }
     .time { font:700 15px/1.35 'Courier New',monospace; white-space:nowrap; }
-    .stop h2 { margin:0 0 6px; font-size:clamp(34px,3.8vw,55px); line-height:.94; letter-spacing:-.06em; font-weight:400; }
-    .stop p { margin:9px 0 0; font-size:clamp(16px,1.35vw,19px); line-height:1.25; }
+    .stop h2 { margin:0 0 6px; font-size:clamp(34px,3.8vw,55px); line-height:1.15; letter-spacing:-.06em; font-weight:400; }
+    .stop p { margin:9px 0 0; font-size:clamp(16px,1.35vw,19px); line-height:1.5; }
     .stop .label { font:700 11px/1.4 'Courier New',monospace; letter-spacing:.07em; text-transform:uppercase; margin:0 0 12px; }
     .stop .venue { font:700 13px/1.5 'Courier New',monospace; text-transform:uppercase; letter-spacing:.035em; }
     .stop a { text-underline-offset:4px; text-decoration-thickness:1px; }
     .stop a:hover,.stop a:focus-visible { background:var(--red); color:var(--paper); outline:0; }
     .stop.after { border-bottom:0; }
     .outro { display:flex; justify-content:space-between; align-items:flex-end; gap:28px; padding-top:22px; border-top:1px solid var(--red); }
-    .outro p { margin:0; font-size:clamp(27px,3.3vw,45px); line-height:1.12; font-style:italic; }
+    .outro p { margin:0; font-size:clamp(27px,3.3vw,45px); line-height:1.35; }
     .seal { border:1px solid var(--red); padding:12px 14px; transform:rotate(-5deg); font:700 11px/1.4 'Courier New',monospace; text-align:center; white-space:nowrap; }
     .bottom { margin-top:clamp(40px,7vh,90px); }
     .bottom a { text-underline-offset:4px; }
     .side { position:absolute; top:45%; font:700 10px 'Courier New',monospace; writing-mode:vertical-rl; letter-spacing:.13em; text-transform:uppercase; }
     .side.left { left:17px; transform:rotate(180deg); } .side.right { right:17px; }
-    @media (max-width:850px) { .side {display:none} .middle {grid-template-columns:1fr;gap:20px} .art {min-height:400px;max-width:520px;width:100%;margin:auto} .plan {max-width:680px;width:100%;margin:auto} h1 {font-size:clamp(80px,16vw,145px)} }
-    @media (max-width:520px) { .page {padding:17px 18px 24px} .top,.bottom {font-size:9px} .poster {margin-top:37px} h1 {font-size:clamp(69px,19vw,100px)} h1 span:last-child {margin-left:0} .deck {flex-direction:column;align-items:flex-start;gap:24px} .date {align-self:flex-end} .date strong {font-size:88px} .art {min-height:320px} .vase {height:230px} .stop {grid-template-columns:1fr;gap:8px} .stop h2 {font-size:45px} .outro {flex-direction:column;align-items:flex-start} .seal {align-self:flex-end} }
+    @media (max-width:850px) { .side {display:none} .middle {grid-template-columns:1fr;gap:20px} .art {min-height:400px;max-width:520px;width:100%;margin:auto} .plan {max-width:680px;width:100%;margin:auto} h1 {font-size:clamp(72px,15vw,135px)} }
+    @media (max-width:520px) { .page {padding:17px 18px 24px} .top,.bottom {font-size:9px} .poster {margin-top:37px} h1 {font-size:clamp(60px,17vw,90px)} h1 span:last-child {margin-left:0} .deck {flex-direction:column;align-items:flex-start;gap:24px} .date {align-self:flex-end} .date strong {font-size:88px} .art {min-height:320px} .vase {height:230px} .stop {grid-template-columns:1fr;gap:8px} .stop h2 {font-size:42px} .outro {flex-direction:column;align-items:flex-start} .seal {align-self:flex-end} }
   </style>
 </head>
 <body>
   <div class="page">
-    <div class="side left" aria-hidden="true">A Friday together · Fort Langley · December 11</div>
-    <div class="side right" aria-hidden="true">An invitation especially for Yee Dong</div>
-    <header class="top"><span>INVITATION / NO. 11<br>FOR YEE DONG</span><span>FORT LANGLEY, BC<br>FRIDAY · DEC 11, 2026</span></header>
+    <div class="side left" aria-hidden="true">一起过周五 · Fort Langley · 12 月 11 日</div>
+    <div class="side right" aria-hidden="true">给 Yee Dong 的邀请</div>
+    <header class="top"><span>邀请函 / 11 号<br>致 YEE DONG</span><span>FORT LANGLEY, BC<br>2026 年 12 月 11 日 · 周五</span></header>
     <main class="poster">
-      <p class="intro">Dear Yee, our next little outing is a</p>
-      <h1><span>FRI</span><span>DATE.</span></h1>
-      <div class="deck"><p>Clay on our hands, lights in the village,<br>and nowhere we have to be after dinner.</p><div class="date"><strong>11</strong><span>DECEMBER<br>FRIDAY<br>2026</span></div></div>
+      <p class="intro">Yee，下一次 FriDate，我们去</p>
+      <h1><span>周五</span><span>约会。</span></h1>
+      <div class="deck"><p>一起捏泥巴，逛逛小镇的圣诞集市。<br>晚饭之后，就把时间留给我们。</p><div class="date"><strong>11</strong><span>12 月<br>周五<br>2026</span></div></div>
       <div class="middle">
-        <div class="art" role="img" aria-label="Line drawing of a clay vase surrounded by a circular outline and stars"><div class="halo"></div><div class="vase"></div><span class="star a" aria-hidden="true">✦</span><span class="star b" aria-hidden="true">✦</span><span class="art-note">SOMETHING MADE BY HAND<br>SOMETHING LEFT TO CHANCE</span></div>
-        <section class="plan" aria-label="Friday's plan">
-          <article class="stop"><div class="time">~2:45 PM</div><div><p class="label">THE BEGINNING</p><h2>I’ll pick you up.</h2><p>Then we’ll head to Fort Langley together.</p></div></article>
-          <article class="stop"><div class="time">3:30–5:00<br>PM</div><div><p class="label">ACT 01 / POTTERY</p><h2>Make something.</h2><p class="venue"><a href="https://www.j-potterystudio.com/" target="_blank" rel="noopener noreferrer">J Pottery Studio</a> · 9234 Glover Road</p></div></article>
-          <article class="stop"><div class="time">AFTER 5</div><div><p class="label">IN BETWEEN</p><h2>Follow the lights.</h2><p>Wander around the Christmas market. No particular route.</p><p class="venue"><a href="https://fortlangleycommunityhall.com/events/" target="_blank" rel="noopener noreferrer">Friday Night Market</a> · 9167 Glover Road</p></div></article>
-          <article class="stop"><div class="time">5:45 PM</div><div><p class="label">ACT 02 / DINNER</p><h2>Stay a little longer.</h2><p class="venue"><a href="https://saba.ca/bistro" target="_blank" rel="noopener noreferrer">Sabà Bistro</a> · Fort Langley</p></div></article>
-          <article class="stop after"><div class="time">AFTER</div><div><p class="label">NO MORE PLANS</p><h2>Just us, and the evening.</h2><p>We’ll see where the time takes us.</p></div></article>
+        <div class="art" role="img" aria-label="陶罐、圆环和星星的线条插画"><div class="halo"></div><div class="vase"></div><span class="star a" aria-hidden="true">✦</span><span class="star b" aria-hidden="true">✦</span><span class="art-note">有些东西亲手做<br>有些惊喜留给偶然</span></div>
+        <section class="plan" aria-label="周五的安排">
+          <article class="stop"><div class="time">下午 2:45<br>左右</div><div><p class="label">先来接你</p><h2>我们一起出发。</h2><p>我去你家接你，然后一起去 Fort Langley。</p></div></article>
+          <article class="stop"><div class="time">下午 3:30<br>—5:00</div><div><p class="label">第一站 / 陶艺</p><h2>捏点什么吧。</h2><p class="venue"><a href="https://www.j-potterystudio.com/" target="_blank" rel="noopener noreferrer">J Pottery Studio</a> · 9234 Glover Road</p></div></article>
+          <article class="stop"><div class="time">5:00 后</div><div><p class="label">顺路逛逛</p><h2>跟着灯光走。</h2><p>在 Fort Langley 的圣诞集市随意逛逛，不赶时间。</p><p class="venue"><a href="https://fortlangleycommunityhall.com/events/" target="_blank" rel="noopener noreferrer">周五圣诞集市</a> · 9167 Glover Road</p></div></article>
+          <article class="stop"><div class="time">下午 5:45</div><div><p class="label">第二站 / 晚餐</p><h2>一起吃晚饭。</h2><p class="venue"><a href="https://saba.ca/bistro" target="_blank" rel="noopener noreferrer">Sabà Bistro</a> · Fort Langley</p></div></article>
+          <article class="stop after"><div class="time">晚饭后</div><div><p class="label">没有下一站</p><h2>剩下的时间，留给我们。</h2><p>不安排什么，待在一起就好。</p></div></article>
         </section>
       </div>
-      <div class="outro"><p>See you Friday, Yee.</p><div class="seal">ONE FRIDAY<br>NO RUSH ✦</div></div>
+      <div class="outro"><p>周五见，Yee。</p><div class="seal">一个周五<br>慢慢来 ✦</div></div>
     </main>
-    <footer class="bottom"><span>FRIDATE / DEC 11 / FORT LANGLEY</span><span><a href="../">BACK TO SATUDATE</a></span></footer>
+    <footer class="bottom"><span>FRIDATE / 12 月 11 日 / FORT LANGLEY</span><span><a href="../">返回 SATUDATE</a></span></footer>
   </div>
 </body>
 </html>
